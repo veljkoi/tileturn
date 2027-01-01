@@ -3,7 +3,8 @@ import { expect, test, type CDPSession, type Locator, type Page } from "@playwri
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    let state = 15;
+    // Row 14 blocks column 3 and leaves columns 4 and 5 open.
+    let state = 10;
     Math.random = () => {
       state = (state * 1_664_525 + 1_013_904_223) >>> 0;
       return state / 2 ** 32;
