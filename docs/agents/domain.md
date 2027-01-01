@@ -1,32 +1,20 @@
-# Domain Docs
+# Domain docs
 
-How the engineering skills should consume this repo's domain documentation when exploring the codebase.
+Tileturn uses a single domain context.
 
-## Before exploring, read these
+## Before exploring
 
-- **`CONTEXT.md`** at the repo root, or
-- **`CONTEXT-MAP.md`** at the repo root if it exists — it points at one `CONTEXT.md` per context. Read each one relevant to the topic.
-- **`docs/adr/`** — read ADRs that touch the area you're about to work in. In multi-context repos, also check `src/<context>/docs/adr/` for context-scoped decisions.
+- Read `GLOSSARY.md` at the repository root.
+- Read architectural decision records (ADRs) in `docs/adr/` relevant to the area you're working on.
 
-If any of these files don't exist, **proceed silently**. The `/domain-modeling` skill creates them lazily when terms or decisions get resolved.
-
-## File structure
-
-This repository uses the single-context layout:
-
-```text
-/
-├── CONTEXT.md
-├── docs/adr/
-└── src/
-```
+If either is missing, proceed silently. The `domain-modeling` skill creates these documents as terms and decisions are resolved.
 
 ## Use the glossary's vocabulary
 
-When output names a domain concept, use the term defined in `CONTEXT.md`. Don't drift to synonyms the glossary explicitly avoids.
+Use the terms defined in `GLOSSARY.md` in issues, proposals, hypotheses and test names. Respect each entry's list of synonyms to avoid.
 
-If the required concept isn't in the glossary, reconsider whether the language belongs to the project or note the gap for `/domain-modeling`.
+If a concept is missing, check whether the project needs the term and flag genuine gaps for `domain-modeling`.
 
 ## Flag ADR conflicts
 
-If output contradicts an existing ADR, surface it explicitly instead of silently overriding it.
+If a proposal contradicts an existing ADR, identify the decision and explain why it merits reconsideration.

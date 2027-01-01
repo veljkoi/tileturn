@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createAdjacentPairPool, generateObstacles, hasLegalOpeningMove } from "./obstacles";
+import { generateObstacles, hasLegalOpeningMove } from "./obstacles";
 
 const board = { columns: 8, rows: 16 };
 const movingTiles = [
@@ -8,16 +8,10 @@ const movingTiles = [
 ];
 
 describe("obstacle generation", () => {
-  it("builds unique orthogonally adjacent pairs inside the middle rows", () => {
-    const pool = createAdjacentPairPool(board);
-    const keys = pool.map(([first, second]) => `${first.column},${first.row}:${second.column},${second.row}`);
-    expect(new Set(keys).size).toBe(keys.length);
-    expect(pool.length).toBe(172);
-    for (const [first, second] of pool) {
-      expect(first.row).toBeGreaterThanOrEqual(2);
-      expect(second.row).toBeLessThan(14);
-      expect(Math.abs(first.column - second.column) + Math.abs(first.row - second.row)).toBe(1);
-    }
+  it("can place two obstacles apart without requiring a shared edge", () => {
+    const obstacles = generateObstacles(board, movingTiles, 2, seededRandom(10));
+    const [a, b] = obstacles;
+    expect(Math.abs(a.column - b.column) + Math.abs(a.row - b.row)).toBeGreaterThan(1);
   });
 
   it("returns exactly 32 unique eligible cells with a legal opening move", () => {
